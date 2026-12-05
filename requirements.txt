@@ -7,3 +7,4 @@ litert-torch>=0.10
 ai-edge-litert>=2.3
 numpy>=2.0
 pytest>=9.0
+matplotlib>=3.8

@@ -7,6 +7,7 @@
 ![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-1.29-005ced)
 ![LiteRT](https://img.shields.io/badge/TFLite%20%2F%20LiteRT-2.3-ff6f00)
 ![Tests](https://img.shields.io/badge/tests-pytest-green)
+![Matplotlib](https://img.shields.io/badge/charts-matplotlib-11557c)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 A model ready for a phone, laptop or car goes through format conversion and usually quantization before it ships. Each step can change its speed, its size and its predictions. `edge-model-bench` runs that whole path in one command:
@@ -24,6 +25,11 @@ Four TorchVision classifiers, 224×224 input, batch size 1. Each was timed over 
 
 **Median latency (ms, lower is better)**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/latency_dark.png">
+  <img alt="Grouped bar chart of median latency per image for PyTorch, ONNX FP32, ONNX INT8 and TFLite FP32 across four models" src="docs/images/latency_light.png">
+</picture>
+
 | Model | PyTorch | ONNX FP32 | ONNX INT8 | TFLite FP32 | Best speed-up vs PyTorch |
 |---|---:|---:|---:|---:|---:|
 | MobileNetV3-Small | 5.61 | 2.06 | 1.83 | **1.46** | 3.9× (TFLite) |
@@ -32,6 +38,11 @@ Four TorchVision classifiers, 224×224 input, batch size 1. Each was timed over 
 | ResNet-18 | 23.24 | 12.04 | **4.13** | 16.61 | 5.6× (INT8) |
 
 **Model size (MB) and INT8 parity**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/size_dark.png">
+  <img alt="Bar chart comparing FP32 and INT8 ONNX model file sizes for four models" src="docs/images/size_light.png">
+</picture>
 
 | Model | FP32 size | INT8 size | Size reduction | INT8 top-1 agreement | INT8 cosine similarity |
 |---|---:|---:|---:|---:|---:|
@@ -79,6 +90,12 @@ python -m edgebench.cli --model resnet18 --runtimes onnx_fp32 onnx_int8 --thread
 
 Results go to `results/<model>.json` and `results/<model>.md`, and the exported model files to `results/artifacts/<model>/`.
 
+Draw the charts from any folder of results (light and dark versions are both written):
+
+```bash
+python -m edgebench.plot --results results --out docs/images --subtitle "Batch 1, 224×224, my laptop CPU"
+```
+
 ### Command-line options
 
 | Flag | Default | Description |
@@ -113,8 +130,9 @@ PyTorch model ──┬───────────────────
 | `edgebench/runtimes.py` | One `Runner` per runtime, all with the same `.run(x)` interface, so adding a runtime means adding one class |
 | `edgebench/metrics.py` | Latency benchmark (warm-up, p50/p90/p99, throughput) and parity metrics |
 | `edgebench/cli.py` | Runs export → benchmark → parity → report |
+| `edgebench/plot.py` | Draws the latency and model-size charts (light and dark) from the result JSON files |
 | `tests/` | Unit tests for the metrics, and an end-to-end test that exports and runs all four runtimes |
-| `.github/workflows/ci.yml` | GitHub Actions: runs the tests and a smoke benchmark, posts the results table to the job summary, and uploads the JSON |
+| `.github/workflows/ci.yml` | GitHub Actions: runs the tests and a smoke benchmark, posts the results table to the job summary, and uploads the JSON and charts |
 
 ### Metrics
 
@@ -136,7 +154,7 @@ PyTorch model ──┬───────────────────
 pytest -q
 ```
 
-The 11 tests run offline in about 15 seconds. They cover parity math edge cases (identical outputs, flipped predictions, very small logits, shape mismatch) and an end-to-end check. That check confirms the FP32 exports match PyTorch, and that INT8 is at least 2× smaller while staying close to the reference.
+The 12 tests run offline in about 15 seconds. They cover parity math edge cases (identical outputs, flipped predictions, very small logits, shape mismatch), an end-to-end check, and a check that the charts are drawn. The end-to-end check confirms the FP32 exports match PyTorch, and that INT8 is at least 2× smaller while staying close to the reference.
 
 ---
 

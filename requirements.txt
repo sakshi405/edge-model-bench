@@ -1,0 +1,9 @@
+torch>=2.14
+torchvision>=0.29
+onnx>=1.23
+onnxscript>=0.7
+onnxruntime>=1.29
+litert-torch>=0.10
+ai-edge-litert>=2.3
+numpy>=2.0
+pytest>=9.0

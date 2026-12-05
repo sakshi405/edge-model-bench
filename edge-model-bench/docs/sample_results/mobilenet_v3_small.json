@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "model": "mobilenet_v3_small",
+    "pretrained": false,
+    "input": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "threads": 2,
+    "iters": 100
+  },
+  "results": [
+    {
+      "runtime": "pytorch",
+      "size_mb": null,
+      "mean_ms": 5.743,
+      "p50_ms": 5.614,
+      "p90_ms": 6.004,
+      "p99_ms": 7.815,
+      "throughput_ips": 174.13,
+      "max_abs_err": 0.0,
+      "mean_cosine": 1.0,
+      "top1_agreement": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "runtime": "onnx_fp32",
+      "size_mb": 10.15,
+      "mean_ms": 2.061,
+      "p50_ms": 2.056,
+      "p90_ms": 2.117,
+      "p99_ms": 2.222,
+      "throughput_ips": 485.204,
+      "max_abs_err": 9.02056e-16,
+      "mean_cosine": 1.0,
+      "top1_agreement": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "runtime": "onnx_int8",
+      "size_mb": 2.91,
+      "mean_ms": 1.84,
+      "p50_ms": 1.834,
+      "p90_ms": 1.895,
+      "p99_ms": 1.992,
+      "throughput_ips": 543.573,
+      "max_abs_err": 1.06864e-10,
+      "mean_cosine": 0.99936,
+      "top1_agreement": 0.96875,
+      "top5_overlap": 0.928125
+    },
+    {
+      "runtime": "tflite_fp32",
+      "size_mb": 10.23,
+      "mean_ms": 1.467,
+      "p50_ms": 1.457,
+      "p90_ms": 1.533,
+      "p99_ms": 1.573,
+      "throughput_ips": 681.855,
+      "max_abs_err": 2.55351e-15,
+      "mean_cosine": 1.0,
+      "top1_agreement": 1.0,
+      "top5_overlap": 1.0
+    }
+  ]
+}

@@ -140,14 +140,6 @@ The 11 tests run offline in about 15 seconds. They cover parity math edge cases 
 
 ---
 
-## Roadmap
-
-- [ ] Run on real Snapdragon devices (CPU, GPU and NPU) through [Qualcomm AI Hub](https://aihub.qualcomm.com)
-- [ ] Measure top-1 accuracy on an ImageNet validation subset, in addition to parity
-- [ ] INT8 TFLite export and a comparison of quantization recipes
-- [ ] Nightly scheduled benchmark (Airflow DAG or GitHub Actions cron) with regression alerts
-- [ ] Batch-size sweep and memory usage
-
 ## License
 
 [MIT](LICENSE)
